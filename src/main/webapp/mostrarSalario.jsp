@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>Salario del Empleado</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
 </head>
 <body>
     <h2>Resultado de la Consulta de Salario</h2>

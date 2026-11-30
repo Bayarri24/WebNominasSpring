@@ -8,7 +8,7 @@
     <hr>
     <p>La aplicación ha fallado..</p>
 
-    <!-- Mostramos el mensaje del error de forma controlada -->
+    <!-- Mostramos el mensaje del error  -->
     <p><strong>Detalle del error:</strong>
         <%= (exception != null) ? exception.getMessage() : "Error desconocido o sesión caducada." %>
     </p>

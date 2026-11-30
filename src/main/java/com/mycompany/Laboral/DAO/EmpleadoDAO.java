@@ -1,6 +1,7 @@
 package com.mycompany.Laboral.DAO;
 
 //import com.mycompany.Laboral.;
+
 import com.mycompany.Laboral.Modelo.*;
 import com.mycompany.Laboral.Exceptions.DatosNoCorrectosException;
 
@@ -101,7 +102,7 @@ public class EmpleadoDAO {
 
                     try {
                         /**
-                         * Creamos el objeto Empleado usando tu constructor: (categoria, anyos, nombre, dni, sexo)
+                         * Creamos el objeto Empleado usando constructor: (categoria, anyos, nombre, dni, sexo)
                          */
                         Empleado e = new Empleado(categoria, anyosTrabajados, nombre, dni, sexo);
 
@@ -142,9 +143,6 @@ public class EmpleadoDAO {
         }
     }
 
-    // ==========================================
-    // MÉTODOS WEB (Necesarios para Servlets y JSP)
-    // ==========================================
 
     /**
      * Método para obtener todos los empleados en una Lista (Opción 1)
@@ -216,9 +214,6 @@ public class EmpleadoDAO {
         return lista;
     }
 
-    // ==========================================
-    // MÉTODOS DE CONSOLA (Conservados del ejercicio anterior)
-    // ==========================================
 
     // 5.1. Mostrar información de todos los empleados (Consola)
     public void mostrarEmpleados() throws SQLException {
@@ -372,5 +367,26 @@ public class EmpleadoDAO {
         } catch (IOException ex) {
             System.out.println("Error al escribir el backup: " + ex.getMessage());
         }
+    }
+
+    public Empleado obtenerEmpleadoPorDNI(String dni) throws SQLException,DatosNoCorrectosException {
+        Empleado e = null;
+        String sql = "SELECT dni, nombre, sexo, categoria, anyos FROM Empleados WHERE dni = ?";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, dni);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    e = new Empleado(
+                            rs.getInt("categoria"),
+                            rs.getInt("anyos"),
+                            rs.getString("nombre"),
+                            rs.getString("dni"),
+                            rs.getString("sexo").charAt(0)
+                    );
+                }
+            }
+        }
+        return e;
     }
 }

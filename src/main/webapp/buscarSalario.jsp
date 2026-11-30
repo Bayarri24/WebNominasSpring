@@ -2,13 +2,14 @@
 <html>
 <head>
     <title>Buscar Salario por DNI</title>
-    <link rel="stylesheet" type="text/css" href="css/estilos.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
 </head>
 <body>
     <h2>Consultar Salario de Empleado</h2>
 
     <!-- Formulario que envía el DNI por método GET al servlet -->
-    <form action="buscarSalario" method="GET">
+    <form action="controlador" method="GET">
+    <input type="hidden" name="accion" value="salario">
         <label for="dni">Introduce el DNI del empleado:</label>
         <input type="text" id="dni" name="dni" required>
         <button type="submit">Consultar Salario</button>

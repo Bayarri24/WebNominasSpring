@@ -8,7 +8,8 @@
     <p>Introduce un criterio (DNI o Nombre) para buscar en la base de datos:</p>
 
     <!-- Formulario que envía el criterio por GET al servlet -->
-    <form action="buscarEmpleado" method="GET">
+    <form action="controlador" method="GET">
+    <input type="hidden" name="accion" value="buscar">
         <label for="criterio">Criterio de búsqueda:</label>
         <input type="text" id="criterio" name="criterio" required>
         <button type="submit">Buscar Empleados</button>

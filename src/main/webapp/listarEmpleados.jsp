@@ -4,7 +4,7 @@
 <html>
 <head>
     <title>Listado de Empleados</title>
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
 </head>
 <body>
     <h2>Información de Todos los Empleados</h2>

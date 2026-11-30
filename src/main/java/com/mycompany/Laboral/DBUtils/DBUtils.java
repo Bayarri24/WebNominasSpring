@@ -8,6 +8,11 @@ import java.sql.Statement;
 public class DBUtils {
 
     public static Connection getConnection() throws SQLException {
+        try {
+            Class.forName("org.mariadb.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("No se ha podido cargar el Driver", e);
+        }
         final String name = "root";
         final String pswd = "123456";
         final String db_name = "gestion_nomina";
